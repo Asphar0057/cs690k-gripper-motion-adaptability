@@ -24,15 +24,19 @@ Jmin = 0.005;
 L0 =            [47, 31, 12, 43.5, 25];
 
 % Scale initial design to satisfy total length
-L0 = L0 * Ltotal / sum(L0);
+k = Ltotal / sum(L0);
+L0 = L0 * k;
+Lf = Lf * k;
+
+Jmin = k * Jmin;
 
 %% 3. Define constraints
 
 % Lower bounds for each link (mm)
-lb = [15, 10, 5, 15, 10];
+lb = k * [15, 10, 5, 15, 10];
 
 % Upper bounds for each link (mm)
-ub = [70, 60, 35, 70, 60];
+ub = k * [70, 60, 35, 70, 60];
 
 % Linear equality constraint
 % L1 + L2 + L3 + L4 + L5 = Ltotal
