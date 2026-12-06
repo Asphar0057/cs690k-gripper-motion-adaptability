@@ -4,9 +4,9 @@ Speaker script for my part of the CS 690K project, one section per slide. The sa
 
 ## Slide 1: Title
 
-Hi everyone, I’m Tilden. Our project is a robotic gripper finger inspired by the AgiBot OmniPicker. The finger uses a spring to switch between two linkage setups when it touches an object, so it can wrap around things instead of just pinching them.
+Hi everyone, I’m [Your name]. Our project is a robotic gripper finger inspired by the AgiBot OmniPicker. The finger uses a spring to switch between two linkage setups when it touches an object, so it can wrap around things instead of just pinching them.
 
-We split the project into two halves. I did the motion and adaptability half: how the linkage moves, and which link lengths let it grip the widest range of objects. The force and spring-sizing half is the other part of the project.
+We split the project into two halves. I did the motion and adaptability half: how the linkage moves, and which link lengths let it grip the widest range of objects. The force and spring-sizing half is covered by my teammate.
 
 ## Slide 2: The question
 
