@@ -1,69 +1,85 @@
-# Presentation Script: Part 1, Motion & Adaptability (Parthav)
+# Presentation Script: Motion & Adaptability (Parthav)
 
-Speaker script for Parthav's part of the CS 690K project "Design and Optimization of a Spring-Actuated Linkage Mechanism for a Robotic Gripper". Tilden presents part 2 (force and feasibility). The same text is in each slide's speaker notes.
-About 940 words, roughly 7 minutes at a normal speaking pace.
+Speaker script for Parthav's slides in the CS 690K project "Design and Optimization of a Spring-Actuated Linkage Mechanism for a Robotic Gripper" (Parthav & Tilden). Tilden presents the force and spring half next. The same text is in each slide's speaker notes.
 
+About 950 words, roughly 7 minutes at a normal speaking pace.
 
-## Slide 1: Title (Parthav & Tilden)
+## Slide 1: Design and Optimization of a Spring-Actuated Linkage Mechanism for a Robotic Gripper.
 
-Hi, I’m Parthav. Tilden and I worked on the design and optimization of a spring-actuated linkage mechanism for a robotic gripper, inspired by the AgiBot OmniPicker. The finger uses a spring to switch between two linkage setups when it touches an object, so it can wrap around things instead of just pinching them.
+Hi, I’m Parthav. Tilden and I worked on the design and optimization of a spring-actuated linkage mechanism for a robotic gripper, inspired by the AgiBot OmniPicker.
 
-I’ll cover part one, motion and adaptability. Tilden will cover part two, forces and feasibility.
+I’ll start with how the finger moves and which shapes grip best. Then Tilden will take over with the forces and the spring.
 
-The question for my part is simple: when does the finger wrap an object, and when does it only pinch it? Wrapping is better, because the object is held at two points per finger and can’t slip out. That depends almost entirely on the link lengths, so I built a kinematic model in MATLAB, checked it against a separate Python version, and used it to compare designs.
+## Slide 2: A pinch can slip. A wrap holds.
 
-## Slide 2: One motor, two four-bars
+Let’s start with the problem. Most simple grippers just pinch: two fingertips squeeze the object from the sides. That’s quick, but if the object is round or heavy, it can slide right out.
 
-Here’s how the finger works, shown for our best design, C1.
+A better grip is a wrap, where the finger curls around the object and touches it in two places. Then the object is trapped.
 
-On the left is config 1. Before anything is touched, the spring link acts like a solid bar, so the motor drives one four-bar and the whole finger swings closed as a single piece.
+Our gripper can do both with only one motor. The trick is a spring inside the linkage. My question was: for which finger shapes does it actually wrap, and for which does it end up just pinching?
 
-In the middle, the first finger segment touches the object and gets stopped. If the object pushes hard enough, the spring gives way. That’s the switch.
+## Slide 3: One motor. A spring decides when to curl.
 
-On the right is config 2. With the first segment held still, a second four-bar takes over and curls the fingertip segment around the object until it touches too. Now the object is held at two points per finger.
+Here’s how it works, step by step. This is one of our designs closing on an 85 millimetre object.
 
-## Slide 3: Eight link lengths
+Step one: the gripper closes. The spring is stiff enough to act like a solid bar, so the whole finger swings in as one piece. In engineering terms this is one four-bar linkage.
 
-These are the eight link lengths I could change.
+Step two: the lower part of the finger hits the object and gets stopped. If the object pushes back hard enough, the spring gives way. We call that the switch.
 
-a is the crank, the link the motor turns. b is the coupler, which is the spring link. c is the rocker arm, meaning where the coupler grabs the finger, measured from the finger’s base pivot. d is the fixed gap between the two pivots in the palm.
+Step three: the motor keeps turning, but now the lower finger is held still, so a second four-bar takes over and curls the fingertip around the object until it touches too. Now it’s a wrap.
 
-Lp and Ld are the two finger segments: proximal is the first one, distal is the fingertip. h is link 6, which drives the fingertip segment, and g is the small lever on the fingertip segment that link 6 pushes on.
+## Slide 4: Eight lengths decide everything.
 
-Every other label in the code is defined in PARAMETERS.md in our repo.
+So what controls whether it wraps or pinches? The lengths of the links.
 
-## Slide 4: The switch is a force balance
+The finger is a chain of eight links. a is the crank the motor turns. b is the coupler, which is the spring link. c is the rocker arm, where the coupler grabs the finger. d is the fixed gap between the two pivots in the palm. Lp and Ld are the two finger segments, the lower finger and the fingertip. h is link 6, which pushes the fingertip, and g is the small lever it pushes on.
 
-When does the switch actually happen? It’s a balance of moments about the finger’s base pivot.
+Change any one of these and the finger moves differently. My job was to find the combination that wraps the most objects. Every label is also explained in PARAMETERS.md in our repo.
 
-The object pushes on the finger pad with force F, at a distance s from the pivot. The spring holds back with its preload P, acting through the rocker arm c and the transmission angle mu. The finger switches once F times s is bigger than P times c times sine mu.
+## Slide 5: The object has to push past the spring.
 
-Rearranging gives rho, the switch-force ratio: how hard the object has to push compared with the spring preload. Too small and it switches at the slightest touch; too big and it never switches. We treat 0.3 to 3 as the reliable window, and about 99 percent of switched grasps in every design land inside it.
+But when exactly does the switch happen? It’s like a see-saw around the finger’s base pivot.
 
-The key point: rho is set mostly by c and by where the object touches, not by the crank angle.
+On one side, the object pushes with force F, at a distance s from the pivot. On the other side, the spring holds back with strength P, through the rocker arm c at angle mu. The finger switches once the object’s side wins.
 
-## Slide 5: Wrapping lives in one height band
+If we rearrange that, we get one number, rho: how hard the object has to push compared with the spring. Too small and the finger switches at the lightest touch. Too big and it never switches. Between 0.3 and 3 works well, and about 99 percent of switches in all our designs land there.
 
-To compare designs fairly, I tested each one against the same 594 objects: circles from 15 to 100 millimetres across, placed at heights from 25 to 105 millimetres above the palm.
+The plot shows the key point: rho depends mostly on c and on where the object touches, not on how far the motor has turned.
 
-Object size goes across, height goes up. Dark blue is what we want, an enclosing wrap, where the contacts sit on both sides of the object’s middle so it’s trapped. The share of dark blue is our main score, wrap area.
+## Slide 6: We tested 594 virtual objects.
 
-The pattern is the same for every design. Wrapping only happens in a band of heights just below the finger’s knuckle. Above that band the fingertip touches first and you only get a pinch. Below it the finger switches but the tip never reaches the object.
+To compare designs fairly, I put each one through the same test: 594 virtual round objects, from 15 to 100 millimetres wide, placed at every height above the palm.
 
-Comparing the baseline on the left with C1 in the middle, the optimized design makes that dark blue band much bigger.
+Each little square is one test. Object size goes across, height goes up. Dark blue means a secure wrap, where the finger touches both sides of the object’s middle so it’s trapped.
 
-## Slide 6: Tuning triples the wrap area
+And here’s the surprise: wrapping only happens in one narrow band, just below the finger’s knuckle. If the object sits higher, the fingertip hits it first and you just get a pinch. If it sits lower, the finger switches but the tip never reaches it.
 
-Here’s the headline. Next to the baseline, B0, I optimized for four different goals. Just by choosing better link lengths, the enclosing wrap area goes from 6 percent to 19 percent, roughly three times more, and depth tolerance goes from 14 millimetres to 41. The winners, C1 and C3, use a longer first segment, a shorter fingertip segment, and a longer rocker arm, around 49 millimetres.
+The original design on the left wraps only 6 percent of the objects. So the question became: can better lengths make that band bigger?
 
-The other candidates trade differently. C2 covers the widest range of sizes and is the only one that wraps a 50 millimetre object, but it has the lowest transmission angle. C4 is best for big objects and has the most depth tolerance, but wraps only 11 percent of sizes.
+## Slide 7: 6% → 19%
 
-The catch for C1 and C3 is the spring: they need about 25 millimetres of spring travel, which is a lot. So there’s no single winner. It depends on what you care about most.
+Yes, it can. I let an optimizer search over the eight lengths, and the best design wraps 19 percent of the test objects instead of 6. That’s three times as many, without adding a single part, just by changing lengths.
 
-## Slide 7: What I found, and what goes to Tilden
+It’s also much more forgiving. The object can sit anywhere within a 41 millimetre range of heights and still get wrapped, up from 14 millimetres.
 
-To wrap up my part, four findings. One: wrapping only happens in a height band just below the knuckle. Two: better link lengths triple both the wrap area and the depth tolerance. Three: small objects, under about 50 millimetres, are hard for every design, because the finger can’t close in far enough. Four: the coupler b is the most sensitive link. Shorten it by 15 percent and wrapping disappears, so it needs to be made precisely. The fingertip lever g and the fingertip segment Ld barely matter.
+The winning shape has a longer lower finger, a shorter fingertip, and a longer rocker arm, around 49 millimetres.
 
-My model has limits: round objects only, and no friction or collision checks.
+## Slide 8: No single design wins everything.
 
-What I pass on to the force half is on the right: how much spring travel each design needs, which designs compress versus stretch the spring, and rho, which turns the spring preload into the contact force needed to switch. With that, I’ll hand over to Tilden for forces and feasibility.
+I actually optimized for four different goals, which gave four designs next to the original, B0.
+
+C1 and C3 wrap the most objects, but they need about 25 millimetres of spring travel, which is a lot. C2 handles the widest range of sizes and is the only one that wraps a 50 millimetre object, but its links are at a poorer angle, so it pushes less efficiently. C4 is the most forgiving about height, but only wraps big objects.
+
+So there’s no single winner. The right pick depends on what the gripper needs to hold, and on whether the spring Tilden designs can give that much travel.
+
+## Slide 9: What we learned.
+
+So, what did we learn from the motion side?
+
+One: wraps need the right height. The object has to sit just below the knuckle.
+
+Two: small objects are hard. No design wraps anything under 50 millimetres, because the finger simply can’t close in far enough.
+
+Three: the spring link has to be made precisely. If coupler b is 15 percent too short, wrapping disappears completely, while the fingertip lengths barely matter.
+
+And four: our best designs need up to 25 millimetres of spring travel, and some stretch the spring instead of compressing it. Whether a real spring can do that is a force question, and that’s where Tilden takes over.
