@@ -4,6 +4,8 @@ Robot Dynamics (CS 690K) final project. This is the motion and adaptability half
 
 - Proposal: [`PROJECT_PROPOSAL.md`](PROJECT_PROPOSAL.md)
 - Results and findings: [`RESULTS_motion_adaptability.md`](RESULTS_motion_adaptability.md)
+- What every parameter and label means: [`PARAMETERS.md`](PARAMETERS.md)
+- Presentation speaker script: [`PRESENTATION_SCRIPT.md`](PRESENTATION_SCRIPT.md)
 
 ## Layout
 | Path | What |
